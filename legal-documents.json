@@ -1,0 +1,276 @@
+
+{
+  "documents": [
+    {
+      "id": "DOC-PRIVACY-001",
+      "title": "Privacy Policy",
+      "date": "Effective Date: January 29, 2026",
+      "sections": [
+        {
+          "id": "LEGAL-1796832809612",
+          "title": "Introduction",
+          "content": "<p class=\"placeholder\">Add your Privacy Policy introduction here.</p>"
+        },
+        {
+          "id": "LEGAL-1796832809613",
+          "title": "Information We Collect",
+          "content": "<p class=\"placeholder\">Add your Information We Collect section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796832809614",
+          "title": "How We Use Your Information",
+          "content": "<p class=\"placeholder\">Add your How We Use Your Information section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796832809615",
+          "title": "How We Share Your Information",
+          "content": "<p class=\"placeholder\">Add your How We Share Your Information section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796832809616",
+          "title": "Data Retention",
+          "content": "<p class=\"placeholder\">Add your Data Retention section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796832809617",
+          "title": "Children's Privacy",
+          "content": "<p class=\"placeholder\">Add your Children's Privacy section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796832809618",
+          "title": "Location-Based Risks",
+          "content": "<p class=\"placeholder\">Add your Location-Based Risks section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796832809619",
+          "title": "Security",
+          "content": "<p class=\"placeholder\">Add your Security section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796832809620",
+          "title": "Your Rights",
+          "content": "<p class=\"placeholder\">Add your Your Rights section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796832809621",
+          "title": "International Users",
+          "content": "<p class=\"placeholder\">Add your International Users section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796832809622",
+          "title": "Marketing Communications",
+          "content": "<p class=\"placeholder\">Add your Marketing Communications section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796832809623",
+          "title": "Third-Party Services",
+          "content": "<p class=\"placeholder\">Add your Third-Party Services section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796832809624",
+          "title": "Changes to This Privacy Policy",
+          "content": "<p class=\"placeholder\">Add your Changes to This Privacy Policy section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796832809625",
+          "title": "Contact Information",
+          "content": "<p>For questions about this Privacy Policy, contact Gateway Adventure at <a href=\"mailto:gatewayadventureapp+legal@gmail.com\">gatewayadventureapp+legal@gmail.com</a>.</p>"
+        },
+        {
+          "id": "LEGAL-1796832809626",
+          "title": "Copyright Notice",
+          "content": "<p>© 2026 Gateway Adventure. All rights reserved.</p>"
+        }
+      ]
+    },
+    {
+      "id": "DOC-TERMS-001",
+      "title": "Terms of Service",
+      "date": "Last Updated: January 29, 2026",
+      "sections": [
+        {
+          "id": "LEGAL-1796833266707",
+          "title": "Introduction",
+          "content": "<p class=\"placeholder\">Add your Terms of Service introduction here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266708",
+          "title": "Acceptance of Terms",
+          "content": "<p class=\"placeholder\">Add your Acceptance of Terms section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266709",
+          "title": "Eligibility, Minors, and Parental Responsibility",
+          "content": "<p class=\"placeholder\">Add your Eligibility, Minors, and Parental Responsibility section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266710",
+          "title": "Nature of the Service – Technology Platform",
+          "content": "<p class=\"placeholder\">Add your Nature of the Service section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266711",
+          "title": "No Duty to Monitor / Platform Protection",
+          "content": "<p class=\"placeholder\">Add your No Duty to Monitor section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266712",
+          "title": "Official Adventures vs. User-Generated Adventures",
+          "content": "<p class=\"placeholder\">Add your Official Adventures vs. User-Generated Adventures section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266713",
+          "title": "User-Generated Adventures and Prohibited Compensation",
+          "content": "<p class=\"placeholder\">Add your User-Generated Adventures and Prohibited Compensation section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266714",
+          "title": "Real-World Activity, Hazard Warnings, and Safety",
+          "content": "<p class=\"placeholder\">Add your Real-World Activity, Hazard Warnings, and Safety section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266715",
+          "title": "Property, Public Nuisance, and Emergency Disclaimer",
+          "content": "<p class=\"placeholder\">Add your Property, Public Nuisance, and Emergency Disclaimer section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266716",
+          "title": "Navigation and Location Disclaimer",
+          "content": "<p class=\"placeholder\">Add your Navigation and Location Disclaimer section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266717",
+          "title": "In-App Purchases and Account Restrictions",
+          "content": "<p class=\"placeholder\">Add your In-App Purchases and Account Restrictions section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266718",
+          "title": "Intellectual Property",
+          "content": "<p class=\"placeholder\">Add your Intellectual Property section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266719",
+          "title": "Media, Privacy, and User Data",
+          "content": "<p class=\"placeholder\">Add your Media, Privacy, and User Data section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266720",
+          "title": "Disclaimer of Warranties",
+          "content": "<p class=\"placeholder\">Add your Disclaimer of Warranties section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266721",
+          "title": "Release of Liability and Assumption of Risk",
+          "content": "<p class=\"placeholder\">Add your Release of Liability and Assumption of Risk section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266722",
+          "title": "Indemnification",
+          "content": "<p class=\"placeholder\">Add your Indemnification section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266723",
+          "title": "Limitation of Liability",
+          "content": "<p class=\"placeholder\">Add your Limitation of Liability section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266724",
+          "title": "Force Majeure",
+          "content": "<p class=\"placeholder\">Add your Force Majeure section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266725",
+          "title": "Time Limit to Bring Claims",
+          "content": "<p class=\"placeholder\">Add your Time Limit to Bring Claims section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266726",
+          "title": "Governing Law",
+          "content": "<p class=\"placeholder\">Add your Governing Law section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266727",
+          "title": "Binding Arbitration and Class Action Waiver",
+          "content": "<p class=\"placeholder\">Add your Binding Arbitration and Class Action Waiver section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266728",
+          "title": "Survival",
+          "content": "<p class=\"placeholder\">Add your Survival section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266729",
+          "title": "Assignment",
+          "content": "<p class=\"placeholder\">Add your Assignment section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266730",
+          "title": "Changes to Terms",
+          "content": "<p class=\"placeholder\">Add your Changes to Terms section here.</p>"
+        },
+        {
+          "id": "LEGAL-1796833266731",
+          "title": "Contact Information",
+          "content": "<p>For questions about these Terms, contact Gateway Adventure at <a href=\"mailto:gatewayadventureapp+legal@gmail.com\">gatewayadventureapp+legal@gmail.com</a>.</p>"
+        },
+        {
+          "id": "LEGAL-1796832809626-TERMS",
+          "title": "Copyright Notice",
+          "content": "<p>© 2026 Gateway Adventure. All rights reserved.</p>"
+        }
+      ]
+    },
+    {
+      "id": "DOC-WAIVER-001",
+      "title": "Assumption of Risk & Waiver",
+      "date": "Last Updated: January 29, 2026",
+      "sections": [
+        {
+          "id": "LEGAL-1796833480531",
+          "title": "Waiver Introduction & Instructions",
+          "content": "<h3>Gateway Adventure – In-App Assumption of Risk & Waiver</h3><p><strong>Instructions:</strong> Users must read and click “I Accept” before starting any adventure (official or user-generated).</p>"
+        },
+        {
+          "id": "LEGAL-1796833480532",
+          "title": "Acknowledgment of Real-World Risks",
+          "content": "<p>I understand and agree that participation in any Gateway Adventure adventure may involve:</p><ul><li>Walking, running, climbing, hiking, and other physical activities.</li><li>Environmental hazards and changing outdoor conditions.</li><li>Interaction with public and private property.</li><li>Distraction while using a mobile device.</li><li>Potential encounters with third parties, law enforcement, or emergency services.</li></ul><p>I acknowledge that these risks can result in injury, illness, property damage, or death, including risks known or unknown, suspected or unsuspected.</p>"
+        },
+        {
+          "id": "LEGAL-1796833480533",
+          "title": "Voluntary Participation",
+          "content": "<p>I voluntarily choose to participate in Gateway Adventure adventures. I understand that:</p><ul><li>Gateway Adventure is not supervising, directing, or monitoring my real-world activities.</li><li>I am solely responsible for my safety, actions, and decisions.</li><li>I will not rely on the Service for navigation or emergency assistance.</li></ul>"
+        },
+        {
+          "id": "LEGAL-1796833480534",
+          "title": "Compliance with Law and Property Rules",
+          "content": "<p>I agree to follow all federal, state, and local laws and respect the rights and property of private individuals and public authorities.</p><p>I will avoid trespassing, harassment, or behavior that could cause public alarm.</p><p>Locations shown in the app do not grant permission to enter or use private property.</p>"
+        },
+        {
+          "id": "LEGAL-1796833480535",
+          "title": "Minors and Parental Consent",
+          "content": "<p>If I am under 18, I confirm that my parent or legal guardian has read and agreed to this waiver on my behalf.</p><p>Parents and guardians assume full responsibility for supervising minors participating in adventures.</p>"
+        },
+        {
+          "id": "LEGAL-1796833480536",
+          "title": "Medical and Physical Condition",
+          "content": "<p>I affirm that I am physically and medically able to participate in the activities I choose.</p><p>I have consulted a physician if I have a condition that may increase my risk.</p><p>I am responsible for determining whether an adventure is appropriate for my health and abilities.</p>"
+        },
+        {
+          "id": "LEGAL-1796833480537",
+          "title": "Release and Indemnification",
+          "content": "<p>I release, waive, discharge, and hold harmless Gateway Adventure, its officers, employees, agents, and affiliates from liability, claims, demands, and causes of action arising out of my participation.</p><p>This includes claims involving:</p><ul><li>Injury, illness, or death.</li><li>Emotional distress, anxiety, or reputational harm.</li><li>Property damage or loss.</li><li>Interactions with third parties or law enforcement.</li></ul><p>I also agree to indemnify and defend Gateway Adventure against claims arising from my participation.</p>"
+        },
+        {
+          "id": "LEGAL-1796833480538",
+          "title": "Understanding of Terms",
+          "content": "<p>I have read and understand this waiver.</p><p>I understand that it affects my legal rights.</p><p>By clicking “I Accept,” I legally agree to these provisions.</p>"
+        },
+        {
+          "id": "LEGAL-1796833480539",
+          "title": "Acceptance Choices & Requirement",
+          "content": "<p><strong>I ACCEPT</strong> – Required to proceed.</p><p><strong>I DO NOT ACCEPT</strong> – I cannot participate in adventures.</p>"
+        }
+      ]
+    }
+  ]
+}

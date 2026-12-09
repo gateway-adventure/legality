@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gateway Adventure - Legal Documents</title>
+
+<style>
+:root {
+    --background: #f4f6f8;
+    --surface: #ffffff;
+    --text: #202832;
+    --muted: #687482;
+    --border: #dce2e8;
+    --primary: #2463a6;
+    --primary-hover: #194d85;
+    --soft: #edf3f9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.page-header {
+    margin-bottom: 28px;
+}
+
+.page-header h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+}
+
+.page-header p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.document {
+    margin-bottom: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.document-header {
+    width: 100%;
+    padding: 19px 21px;
+    border: 0;
+    background: var(--surface);
+    color: var(--text);
+    text-align: left;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.document-header:hover {
+    background: var(--soft);
+}
+
+.arrow,
+.section-arrow {
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.document.open .document-header .arrow,
+.section.open .section-arrow {
+    transform: rotate(180deg);
+}
+
+.document-details {
+    display: none;
+    padding: 0 20px 22px;
+    border-top: 1px solid var(--border);
+}
+
+.document.open .document-details {
+    display: block;
+}
+
+.document-date {
+    margin: 14px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.document-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 14px 0;
+}
+
+.document-controls button {
+    padding: 9px 14px;
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+    background: var(--primary);
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.document-controls button:hover {
+    background: var(--primary-hover);
+}
+
+.document-controls button.secondary {
+    background: white;
+    color: var(--primary);
+}
+
+.document-controls button.secondary:hover {
+    background: var(--soft);
+}
+
+.section {
+    margin: 9px 0;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.section-heading {
+    width: 100%;
+    padding: 13px 15px;
+    border: 0;
+    background: #f8fafc;
+    color: var(--text);
+    text-align: left;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-heading:hover {
+    background: var(--soft);
+}
+
+.section-content {
+    display: none;
+    padding: 16px;
+    border-top: 1px solid var(--border);
+    background: white;
+}
+
+.section.open .section-content {
+    display: block;
+}
+
+.section-content p:first-child {
+    margin-top: 0;
+}
+
+.section-content p:last-child {
+    margin-bottom: 0;
+}
+
+.section-content ul {
+    padding-left: 24px;
+}
+
+.section-content li {
+    margin-bottom: 6px;
+}
+
+.placeholder {
+    color: var(--muted);
+    font-style: italic;
+}
+
+.document-footer {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.page-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+.page-footer a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.page-footer a:hover {
+    text-decoration: underline;
+}
+
+.loading,
+.error {
+    padding: 20px;
+    border-radius: 8px;
+    background: white;
+    border: 1px solid var(--border);
+}
+
+.error {
+    color: #a12626;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 11px;
+    }
+
+    .page-header h1 {
+        font-size: 25px;
+    }
+
+    .document-header {
+        padding: 16px;
+        font-size: 16px;
+    }
+
+    .document-details {
+        padding: 0 12px 18px;
+    }
+
+    .section-heading {
+        padding: 12px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <header class="page-header">
+        <h1>Gateway Adventure</h1>
+        <p>Legal Documents</p>
+    </header>
+
+    <div id="legal-documents">
+        <div class="loading">Loading legal documents...</div>
+    </div>
+
+    <footer class="page-footer">
+        <p>
+            Questions about these documents?
+            <a href="mailto:gatewayadventureapp+legal@gmail.com">
+                Contact Gateway Adventure
+            </a>
+        </p>
+        <p>© 2026 Gateway Adventure. All rights reserved.</p>
+    </footer>
+
+</main>
+
+<script>
+
+const container = document.getElementById("legal-documents");
+
+
+// ==========================================
+// LOAD THE JSON FILE
+// ==========================================
+
+async function loadLegalDocuments() {
+    try {
+        const response = await fetch("./legal-documents.json", {
+            cache: "no-cache"
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                "Could not load legal-documents.json. HTTP " +
+                response.status
+            );
+        }
+
+        const data = await response.json();
+
+        if (!data.documents || !Array.isArray(data.documents)) {
+            throw new Error("The JSON file does not contain a valid documents array.");
+        }
+
+        const documents = data.documents;
+
+        // Create the combined fourth document automatically.
+        const allSections = documents.flatMap(doc =>
+            doc.sections.map(section => ({
+                id: "ALL-" + doc.id + "-" + section.id,
+                title: doc.title + " — " + section.title,
+                content: section.content
+            }))
+        );
+
+        documents.push({
+            id: "DOC-ALL-001",
+            title: "All Legal Sections",
+            date: "Combined view of all legal documents",
+            sections: allSections
+        });
+
+        renderDocuments(documents);
+
+    } catch (error) {
+        console.error("Legal document loading error:", error);
+
+        container.innerHTML = `
+            <div class="error">
+                <strong>Unable to load legal documents.</strong>
+                <p>${escapeHTML(error.message)}</p>
+                <p>
+                    Make sure index.html and legal-documents.json
+                    are in the same folder and that you are testing
+                    through a local web server or your website.
+                </p>
+            </div>
+        `;
+    }
+}
+
+
+// ==========================================
+// ESCAPE TEXT
+// ==========================================
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+
+// ==========================================
+// RENDER ALL DOCUMENTS
+// ==========================================
+
+function renderDocuments(documents) {
+
+    container.innerHTML = documents.map((doc, docIndex) => `
+
+        <section class="document" id="document-${docIndex}">
+
+            <button
+                class="document-header"
+                type="button"
+                aria-expanded="false"
+                onclick="toggleDocument(${docIndex})">
+
+                <span>${escapeHTML(doc.title)}</span>
+                <span class="arrow">▼</span>
+
+            </button>
+
+            <div class="document-details">
+
+                <div class="document-date">
+                    ${escapeHTML(doc.date || "")}
+                </div>
+
+                ${renderControls(docIndex)}
+
+                <div class="sections">
+
+                    ${doc.sections.map((section, sectionIndex) => `
+
+                        <div class="section"
+                             id="document-${docIndex}-section-${sectionIndex}">
+
+                            <button
+                                class="section-heading"
+                                type="button"
+                                aria-expanded="false"
+                                onclick="toggleSection(this)">
+
+                                <span>${escapeHTML(section.title)}</span>
+                                <span class="section-arrow">▼</span>
+
+                            </button>
+
+                            <div class="section-content">
+                                ${section.content}
+                            </div>
+
+                        </div>
+
+                    `).join("")}
+
+                </div>
+
+                ${renderControls(docIndex)}
+
+                <div class="document-footer">
+                    Gateway Adventure · ${escapeHTML(doc.title)}
+                </div>
+
+            </div>
+
+        </section>
+
+    `).join("");
+}
+
+
+// ==========================================
+// EXPAND / COLLAPSE BUTTONS
+// ==========================================
+
+function renderControls(docIndex) {
+    return `
+        <div class="document-controls">
+
+            <button
+                type="button"
+                onclick="expandAll(event, ${docIndex})">
+                Expand All
+            </button>
+
+            <button
+                type="button"
+                class="secondary"
+                onclick="collapseAll(event, ${docIndex})">
+                Collapse All
+            </button>
+
+        </div>
+    `;
+}
+
+
+// ==========================================
+// TOGGLE DOCUMENT
+// ==========================================
+
+function toggleDocument(docIndex) {
+
+    const documentElement =
+        document.getElementById("document-" + docIndex);
+
+    const isOpen =
+        documentElement.classList.toggle("open");
+
+    documentElement.querySelector(".document-header")
+        .setAttribute("aria-expanded", isOpen);
+}
+
+
+// ==========================================
+// TOGGLE INDIVIDUAL SECTION
+// ==========================================
+
+function toggleSection(button) {
+
+    const section = button.closest(".section");
+
+    const isOpen =
+        section.classList.toggle("open");
+
+    button.setAttribute("aria-expanded", isOpen);
+}
+
+
+// ==========================================
+// EXPAND ALL SECTIONS
+// ==========================================
+
+function expandAll(event, docIndex) {
+
+    event.stopPropagation();
+
+    const documentElement =
+        document.getElementById("document-" + docIndex);
+
+    documentElement.querySelectorAll(".section").forEach(section => {
+
+        section.classList.add("open");
+
+        section.querySelector(".section-heading")
+            .setAttribute("aria-expanded", "true");
+
+    });
+}
+
+
+// ==========================================
+// COLLAPSE ALL SECTIONS
+// ==========================================
+
+function collapseAll(event, docIndex) {
+
+    event.stopPropagation();
+
+    const documentElement =
+        document.getElementById("document-" + docIndex);
+
+    documentElement.querySelectorAll(".section").forEach(section => {
+
+        section.classList.remove("open");
+
+        section.querySelector(".section-heading")
+            .setAttribute("aria-expanded", "false");
+
+    });
+}
+
+
+// ==========================================
+// START
+// ==========================================
+
+loadLegalDocuments();
+
+</script>
+
+</body>
+</html>
