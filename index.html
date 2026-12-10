@@ -10,6 +10,10 @@ const container = document.getElementById("documents");
 const DOC_JSON = "./docjson.json";
 const SECTIONS_JSON = "./sectionsjson.json";
 
+
+
+
+
 // ==========================================
 // LOAD BOTH JSON FILES
 // ==========================================
@@ -23,8 +27,12 @@ async function loadLegalDocuments() {
 
     try {
 
+
+
         container.innerHTML =
-            '<div class="loading">Loading legal documents...</div>';
+         <div id="documents">
+    <div class="loading">Loading legal documents...</div>
+</div>
 
         const [docResponse, sectionResponse] = await Promise.all([
 
