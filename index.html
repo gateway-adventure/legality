@@ -4,9 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Gateway Adventure | Legal Documents</title>
-
     <meta name="description" content="Gateway Adventure legal documents and policies.">
 
     <style>
@@ -15,7 +13,7 @@
             --surface: #ffffff;
             --surface-hover: #f8faff;
             --text: #202938;
-            --muted: #697586;
+            --muted: #8490a2;
             --primary: #3867d6;
             --primary-light: #eaf0ff;
             --border: #e4e9f1;
@@ -29,7 +27,6 @@
 
         body {
             margin: 0;
-            padding: 0;
             background: var(--bg);
             color: var(--text);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -68,7 +65,7 @@
         .page-header p {
             max-width: 580px;
             margin: 12px auto 0;
-            color: var(--muted);
+            color: #697586;
             font-size: 15px;
         }
 
@@ -95,7 +92,6 @@
             text-align: left;
             font-size: 18px;
             font-weight: 750;
-            transition: background 0.2s ease;
         }
 
         .document-header:hover {
@@ -170,19 +166,40 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            padding: 14px 16px;
+            padding: 13px 16px;
             border: 0;
             background: #fafbfe;
             color: var(--text);
             cursor: pointer;
             text-align: left;
-            font-size: 14px;
-            font-weight: 700;
             transition: background 0.2s ease;
         }
 
         .section-heading:hover {
             background: var(--primary-light);
+        }
+
+        .textbox-heading {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-width: 0;
+            gap: 1px;
+        }
+
+        .textbox-name {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        .textbox-id {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 400;
+            line-height: 1.4;
+            letter-spacing: 0.2px;
         }
 
         .section.open .section-arrow {
@@ -217,17 +234,9 @@
             line-height: 1.35;
         }
 
-        .section-content h1 {
-            font-size: 23px;
-        }
-
-        .section-content h2 {
-            font-size: 20px;
-        }
-
-        .section-content h3 {
-            font-size: 17px;
-        }
+        .section-content h1 { font-size: 23px; }
+        .section-content h2 { font-size: 20px; }
+        .section-content h3 { font-size: 17px; }
 
         .section-content ul,
         .section-content ol {
@@ -259,12 +268,6 @@
             font-family: monospace;
         }
 
-        .document-date {
-            margin: 14px 0;
-            color: var(--muted);
-            font-size: 12px;
-        }
-
         .document-footer {
             padding-top: 17px;
             margin-top: 20px;
@@ -276,7 +279,7 @@
 
         .page-footer {
             margin-top: 34px;
-            color: var(--muted);
+            color: #697586;
             font-size: 12px;
             text-align: center;
         }
@@ -322,31 +325,28 @@
 </head>
 
 <body>
+<main class="page">
 
-    <main class="page">
+    <header class="page-header">
+        <div class="brand">Gateway Adventure</div>
+        <h1>Legal Documents</h1>
+        <p>
+            Review Gateway Adventure's policies, terms, and other
+            important information.
+        </p>
+    </header>
 
-        <header class="page-header">
-            <div class="brand">Gateway Adventure</div>
-            <h1>Legal Documents</h1>
-            <p>
-                Review Gateway Adventure's policies, terms, and other
-                important information.
-            </p>
-        </header>
+    <div id="documents">
+        <div class="loading">Loading legal documents...</div>
+    </div>
 
-        <div id="documents">
-            <div class="loading">Loading legal documents...</div>
-        </div>
+    <footer class="page-footer">
+        © 2026 Gateway Adventure. All rights reserved.
+        <br>
+        <a href="https://gatewayadventure.app">Visit Gateway Adventure</a>
+    </footer>
 
-        <footer class="page-footer">
-            © 2026 Gateway Adventure. All rights reserved.
-            <br>
-            <a href="https://gatewayadventure.app">
-                Visit Gateway Adventure
-            </a>
-        </footer>
-
-    </main>
+</main>
 
 <script>
 
@@ -373,40 +373,50 @@ async function loadTasks() {
         ]);
 
         if (!tasksResponse.ok) {
-            throw new Error("Unable to load Tasks.json: HTTP " + tasksResponse.status);
+            throw new Error(
+                "Unable to load Tasks.json: HTTP " + tasksResponse.status
+            );
         }
 
         if (!textboxesResponse.ok) {
-            throw new Error("Unable to load TextBoxs.json: HTTP " + textboxesResponse.status);
+            throw new Error(
+                "Unable to load TextBoxs.json: HTTP " + textboxesResponse.status
+            );
         }
 
         const tasksJSON = await tasksResponse.json();
         const textboxesJSON = await textboxesResponse.json();
 
-        const tasks = Array.isArray(tasksJSON) ? tasksJSON : [tasksJSON];
+        const tasks = Array.isArray(tasksJSON)
+            ? tasksJSON
+            : [tasksJSON];
 
         if (!Array.isArray(textboxesJSON)) {
             throw new Error("TextBoxs.json must contain an array.");
         }
 
-        // ==========================================
-        // TEXTBOX LOOKUP
-        // ==========================================
-
+        // Build TextBox lookup
         const textboxLookup = new Map();
 
         textboxesJSON.forEach(textbox => {
 
-            if (!textbox.ID) return;
+            if (!textbox.ID) {
+                console.warn("TextBox missing ID:", textbox);
+                return;
+            }
 
-            textboxLookup.set(String(textbox.ID), textbox);
+            const id = String(textbox.ID);
+
+            if (textboxLookup.has(id)) {
+                console.warn("Duplicate TextBox ID:", id);
+                return;
+            }
+
+            textboxLookup.set(id, textbox);
 
         });
 
-        // ==========================================
-        // RESOLVE TASK COMPONENTS
-        // ==========================================
-
+        // Resolve Task components
         const processedTasks = tasks.map(task => {
 
             const components = Array.isArray(task.Components)
@@ -434,6 +444,7 @@ async function loadTasks() {
 
                 return [{
                     id: String(textbox.ID),
+                    name: textbox.Name || "Untitled TextBox",
                     text: textbox.Text || ""
                 }];
 
@@ -449,11 +460,11 @@ async function loadTasks() {
 
         renderTasks(processedTasks);
 
-        console.log("GAAPP legal content loaded.");
+        console.log("GAAPP legal content loaded.", processedTasks);
 
     } catch (error) {
 
-        console.error(error);
+        console.error("GAAPP loading error:", error);
 
         container.innerHTML = `
             <div class="error">
@@ -484,14 +495,14 @@ function escapeHTML(value) {
 }
 
 // ==========================================
-// MARKDOWN
+// MARKDOWN CONVERTER
 // ==========================================
 
 function markdownToHTML(text) {
 
     if (typeof text !== "string") return "";
 
-    // Preserve existing HTML
+    // Preserve existing HTML content
     if (/<\/?[a-z][\s\S]*?>/i.test(text)) {
         return text;
     }
@@ -506,11 +517,13 @@ function markdownToHTML(text) {
     function flushParagraph() {
 
         if (paragraph.length) {
+
             html += "<p>" +
                 paragraph.map(escapeHTML).join("<br>") +
                 "</p>";
 
             paragraph = [];
+
         }
 
     }
@@ -558,6 +571,7 @@ function markdownToHTML(text) {
                 "</h" + level + ">";
 
             continue;
+
         }
 
         const unordered = trimmed.match(/^[-*+]\s+(.+)$/);
@@ -688,7 +702,18 @@ function renderTasks(tasks) {
                                 aria-controls="task-${taskIndex}-content-${componentIndex}"
                                 onclick="toggleTextBox(this)">
 
-                                <span>TextBox ${escapeHTML(component.id)}</span>
+                                <span class="textbox-heading">
+
+                                    <span class="textbox-name">
+                                        ${escapeHTML(component.name)}
+                                    </span>
+
+                                    <span class="textbox-id">
+                                        ID: ${escapeHTML(component.id)}
+                                    </span>
+
+                                </span>
+
                                 <span class="section-arrow">▼</span>
 
                             </button>
@@ -749,7 +774,7 @@ function toggleTextBox(button) {
 }
 
 // ==========================================
-// EXPAND ALL
+// EXPAND ALL TEXTBOXES
 // ==========================================
 
 function expandAll(event, taskIndex) {
@@ -770,7 +795,7 @@ function expandAll(event, taskIndex) {
 }
 
 // ==========================================
-// COLLAPSE ALL
+// COLLAPSE ALL TEXTBOXES
 // ==========================================
 
 function collapseAll(event, taskIndex) {
@@ -797,6 +822,5 @@ function collapseAll(event, taskIndex) {
 loadTasks();
 
 </script>
-
 </body>
 </html>
