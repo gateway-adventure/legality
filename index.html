@@ -1,710 +1,243 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>GAAPP | Legal Documents</title>
-
-<meta name="description" content="Gateway Adventure legal documents, policies, and agreements.">
-
-<style>
-
-/* =====================================
-   THEME
-===================================== */
-
-:root {
-    color-scheme: light;
-
-    --background: #f4f6fa;
-    --surface: #ffffff;
-    --surface-alt: #f8fafc;
-
-    --text: #172033;
-    --text-muted: #64748b;
-
-    --border: #e2e8f0;
-
-    --primary: #3157d5;
-    --primary-hover: #2445b5;
-    --primary-soft: #edf2ff;
-
-    --shadow:
-        0 4px 20px rgba(15, 23, 42, 0.055);
-
-    --radius: 16px;
-}
-
-@media (prefers-color-scheme: dark) {
-
-    :root {
-        color-scheme: dark;
-
-        --background: #101522;
-        --surface: #192233;
-        --surface-alt: #202c40;
-
-        --text: #edf2fb;
-        --text-muted: #a0aec2;
-
-        --border: #344157;
-
-        --primary: #91aaff;
-        --primary-hover: #b0c0ff;
-        --primary-soft: #283654;
-
-        --shadow:
-            0 4px 20px rgba(0, 0, 0, 0.18);
-    }
-
-}
-
-/* =====================================
-   GLOBAL
-===================================== */
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    background: var(--background);
-    color: var(--text);
-
-    font-family:
-        Inter,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Roboto,
-        sans-serif;
-
-    line-height: 1.7;
-}
-
-button {
-    font: inherit;
-}
-
-/* =====================================
-   PAGE HEADER
-===================================== */
-
-.page-header {
-    position: relative;
-    overflow: hidden;
-
-    padding: 65px 20px 55px;
-
-    text-align: center;
-
-    background:
-        linear-gradient(
-            135deg,
-            #172b58 0%,
-            #284ca4 55%,
-            #4269cf 100%
-        );
-
-    color: white;
-}
-
-.page-header::before,
-.page-header::after {
-    content: "";
-
-    position: absolute;
-
-    width: 280px;
-    height: 280px;
-
-    border-radius: 50%;
-
-    background: rgba(255,255,255,0.055);
-}
-
-.page-header::before {
-    top: -150px;
-    left: -80px;
-}
-
-.page-header::after {
-    bottom: -190px;
-    right: -70px;
-}
-
-.header-content {
-    position: relative;
-    z-index: 1;
-
-    max-width: 760px;
-    margin: auto;
-}
-
-.brand {
-    display: inline-block;
-
-    margin-bottom: 14px;
-
-    padding: 6px 14px;
-
-    border: 1px solid rgba(255,255,255,0.28);
-    border-radius: 30px;
-
-    color: #dbe6ff;
-
-    font-size: 12px;
-    font-weight: 700;
-
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.page-header h1 {
-    margin: 0;
-
-    font-size: clamp(32px, 5vw, 48px);
-
-    line-height: 1.2;
-    letter-spacing: -1.5px;
-}
-
-.page-header p {
-    max-width: 590px;
-
-    margin: 18px auto 0;
-
-    color: #e0e8ff;
-
-    font-size: 16px;
-}
-
-/* =====================================
-   MAIN
-===================================== */
-
-main {
-    width: 100%;
-    max-width: 900px;
-
-    margin: 0 auto;
-
-    padding: 40px 20px 65px;
-}
-
-.intro {
-    margin-bottom: 28px;
-}
-
-.intro h2 {
-    margin: 0 0 8px;
-
-    font-size: 21px;
-    letter-spacing: -0.4px;
-}
-
-.intro p {
-    margin: 0;
-
-    color: var(--text-muted);
-    font-size: 14px;
-}
-
-/* =====================================
-   DOCUMENT CARDS
-===================================== */
-
-.document {
-    overflow: hidden;
-
-    margin-bottom: 18px;
-
-    background: var(--surface);
-
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow);
-
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-.document:hover {
-    border-color: var(--primary);
-}
-
-.document-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    width: 100%;
-
-    padding: 21px 24px;
-
-    border: none;
-    background: transparent;
-
-    color: var(--text);
-
-    text-align: left;
-
-    font-size: 17px;
-    font-weight: 700;
-
-    cursor: pointer;
-}
-
-.document-header:hover {
-    background: var(--surface-alt);
-}
-
-.document-header .arrow {
-    display: inline-block;
-
-    color: var(--primary);
-
-    transition: transform 0.25s ease;
-}
-
-.document.open .document-header .arrow {
-    transform: rotate(180deg);
-}
-
-.document-details {
-    display: grid;
-    grid-template-rows: 0fr;
-
-    border-top: 0 solid var(--border);
-
-    transition:
-        grid-template-rows 0.3s ease,
-        border-width 0.3s ease;
-}
-
-.document.open .document-details {
-    grid-template-rows: 1fr;
-
-    border-top-width: 1px;
-}
-
-.document-details-inner {
-    min-height: 0;
-    overflow: hidden;
-}
-
-.document-date {
-    padding: 16px 24px 0;
-
-    color: var(--text-muted);
-    font-size: 12px;
-}
-
-/* =====================================
-   CONTROLS
-===================================== */
-
-.document-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-
-    padding: 16px 24px;
-}
-
-.document-controls button {
-    padding: 7px 13px;
-
-    border: 1px solid var(--border);
-    border-radius: 8px;
-
-    background: var(--surface-alt);
-
-    color: var(--text-muted);
-
-    font-size: 12px;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition: 0.2s ease;
-}
-
-.document-controls button:hover {
-    border-color: var(--primary);
-
-    background: var(--primary-soft);
-
-    color: var(--primary);
-}
-
-/* =====================================
-   SECTIONS
-===================================== */
-
-.sections {
-    padding: 0 24px;
-}
-
-.section {
-    overflow: hidden;
-
-    margin-bottom: 10px;
-
-    border: 1px solid var(--border);
-    border-radius: 11px;
-
-    background: var(--surface-alt);
-}
-
-.section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    width: 100%;
-
-    padding: 14px 17px;
-
-    border: none;
-    background: transparent;
-
-    color: var(--text);
-
-    text-align: left;
-
-    font-size: 14px;
-    font-weight: 650;
-
-    cursor: pointer;
-}
-
-.section-heading:hover {
-    color: var(--primary);
-}
-
-.section-arrow {
-    color: var(--text-muted);
-
-    transition: transform 0.2s ease;
-}
-
-.section.open .section-arrow {
-    transform: rotate(180deg);
-}
-
-.section-content {
-    display: grid;
-    grid-template-rows: 0fr;
-
-    transition: grid-template-rows 0.25s ease;
-}
-
-.section.open .section-content {
-    grid-template-rows: 1fr;
-}
-
-.section-content-inner {
-    min-height: 0;
-    overflow: hidden;
-}
-
-.section-content-body {
-    padding: 4px 18px 20px;
-
-    color: var(--text);
-
-    font-size: 14px;
-    line-height: 1.85;
-
-    overflow-wrap: anywhere;
-}
-
-/* =====================================
-   MARKDOWN CONTENT
-===================================== */
-
-.section-content-body h1,
-.section-content-body h2,
-.section-content-body h3,
-.section-content-body h4 {
-    margin: 22px 0 9px;
-
-    color: var(--text);
-
-    line-height: 1.35;
-}
-
-.section-content-body h1 {
-    font-size: 24px;
-}
-
-.section-content-body h2 {
-    font-size: 20px;
-}
-
-.section-content-body h3 {
-    font-size: 17px;
-}
-
-.section-content-body h4 {
-    font-size: 15px;
-}
-
-.section-content-body p {
-    margin: 0 0 15px;
-}
-
-.section-content-body ul,
-.section-content-body ol {
-    margin: 10px 0 18px;
-
-    padding-left: 25px;
-}
-
-.section-content-body li {
-    margin-bottom: 6px;
-}
-
-.section-content-body a {
-    color: var(--primary);
-
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.section-content-body a:hover {
-    color: var(--primary-hover);
-}
-
-.section-content-body blockquote {
-    margin: 16px 0;
-
-    padding: 12px 17px;
-
-    border-left: 3px solid var(--primary);
-    border-radius: 0 8px 8px 0;
-
-    background: var(--primary-soft);
-
-    color: var(--text-muted);
-}
-
-.section-content-body code {
-    padding: 2px 6px;
-
-    border-radius: 5px;
-
-    background: var(--surface-alt);
-
-    font-family: Consolas, monospace;
-    font-size: 0.9em;
-}
-
-.section-content-body hr {
-    margin: 22px 0;
-
-    border: none;
-    border-top: 1px solid var(--border);
-}
-
-.section-content-body img {
-    max-width: 100%;
-    height: auto;
-
-    border-radius: 8px;
-}
-
-/* =====================================
-   DOCUMENT FOOTER
-===================================== */
-
-.document-footer {
-    margin-top: 10px;
-
-    padding: 16px 24px;
-
-    border-top: 1px solid var(--border);
-
-    color: var(--text-muted);
-
-    font-size: 11px;
-    text-align: center;
-}
-
-/* =====================================
-   PAGE FOOTER
-===================================== */
-
-.page-footer {
-    padding: 24px 20px 35px;
-
-    border-top: 1px solid var(--border);
-
-    color: var(--text-muted);
-
-    font-size: 12px;
-    text-align: center;
-}
-
-.page-footer a {
-    color: var(--primary);
-    text-decoration: none;
-}
-
-.page-footer a:hover {
-    text-decoration: underline;
-}
-
-/* =====================================
-   LOADING / ERROR
-===================================== */
-
-.loading,
-.error {
-    padding: 30px;
-
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-
-    background: var(--surface);
-
-    text-align: center;
-}
-
-.error {
-    color: #dc5555;
-}
-
-/* =====================================
-   MOBILE
-===================================== */
-
-@media (max-width: 600px) {
-
-    .page-header {
-        padding: 48px 18px 42px;
-    }
-
-    main {
-        padding: 28px 13px 45px;
-    }
-
-    .document-header {
-        padding: 18px;
-        font-size: 15px;
-    }
-
-    .sections {
-        padding: 0 12px;
-    }
-
-    .document-controls {
-        padding: 13px 15px;
-    }
-
-    .document-date {
-        padding-left: 17px;
-    }
-
-    .section-content-body {
-        padding: 4px 14px 17px;
-        font-size: 13px;
-    }
-
-}
-
-</style>
-</head>
-
-<body>
-
-<header class="page-header">
-
-    <div class="header-content">
-
-        <div class="brand">
-            Gateway Adventure
-        </div>
-
-        <h1>Legal Documents</h1>
-
-        <p>
-            Transparency matters. Review the policies,
-            agreements, and information that help govern
-            your use of Gateway Adventure.
-        </p>
-
-    </div>
-
-</header>
-
-<main>
-
-    <div class="intro">
-
-        <h2>Policies & Agreements</h2>
-
-        <p>
-            Select a document below to review its sections.
-            You can expand individual sections or view all
-            sections together.
-        </p>
-
-    </div>
-
-    <div id="legal-documents">
-
-        <div class="loading">
-            Loading legal documents...
-        </div>
-
-    </div>
-
-</main>
-
-<footer class="page-footer">
-
-    <p>
-        © <span id="current-year"></span>
-        Gateway Adventure. All rights reserved.
-    </p>
-
-    <p>
-        <a href="https://gatewayadventure.app">
-            Gateway Adventure
-        </a>
-    </p>
-
-</footer>
-
 <script>
 
 // ==========================================
-// CONFIGURATION
+// GAAPP TASK / TEXTBOX SYSTEM
 // ==========================================
 
-const DOC_JSON = "./docjson.json";
-const SECTIONS_JSON = "./sectionsjson.json";
+let container = null;
 
-const container =
-    document.getElementById("legal-documents");
+const TASKS_JSON = "./Tasks.json";
+const TEXTBOXES_JSON = "./TextBoxs.json";
 
 // ==========================================
-// YEAR
+// INITIALIZE
 // ==========================================
 
-document.getElementById("current-year").textContent =
-    new Date().getFullYear();
+function initializeLegalDocuments() {
+
+    container =
+        document.getElementById("documents") ||
+        document.getElementById("legal-documents");
+
+    if (!container) {
+
+        container = document.createElement("div");
+        container.id = "documents";
+
+        document.body.appendChild(container);
+
+    }
+
+    loadTasks();
+
+}
+
+// ==========================================
+// LOAD JSON FILES
+// ==========================================
+
+async function loadTasks() {
+
+    try {
+
+        container.innerHTML =
+            '<div class="loading">Loading content...</div>';
+
+        const [tasksResponse, textboxesResponse] =
+            await Promise.all([
+
+                fetch(TASKS_JSON, { cache: "no-cache" }),
+                fetch(TEXTBOXES_JSON, { cache: "no-cache" })
+
+            ]);
+
+        if (!tasksResponse.ok) {
+            throw new Error(
+                "Tasks.json returned HTTP " + tasksResponse.status
+            );
+        }
+
+        if (!textboxesResponse.ok) {
+            throw new Error(
+                "TextBoxs.json returned HTTP " + textboxesResponse.status
+            );
+        }
+
+        const tasksJSON = await tasksResponse.json();
+        const textboxesJSON = await textboxesResponse.json();
+
+        // ==========================================
+        // VALIDATE DATA
+        // ==========================================
+
+        const tasks = Array.isArray(tasksJSON)
+            ? tasksJSON
+            : [tasksJSON];
+
+        if (!Array.isArray(textboxesJSON)) {
+            throw new Error("TextBoxs.json must contain an array.");
+        }
+
+        // ==========================================
+        // CREATE TEXTBOX LOOKUP
+        // ==========================================
+
+        const textboxLookup = new Map();
+
+        textboxesJSON.forEach(textbox => {
+
+            if (!textbox.ID) {
+                console.warn("TextBox missing ID:", textbox);
+                return;
+            }
+
+            const id = String(textbox.ID);
+
+            if (textboxLookup.has(id)) {
+                console.warn("Duplicate TextBox ID:", id);
+                return;
+            }
+
+            textboxLookup.set(id, textbox);
+
+        });
+
+        // ==========================================
+        // PROCESS TASKS
+        // ==========================================
+
+        const processedTasks = tasks.map(task => {
+
+            const components = Array.isArray(task.Components)
+                ? task.Components
+                : [];
+
+            const resolvedComponents = components.flatMap(component => {
+
+                if (typeof component !== "string") {
+                    return [];
+                }
+
+                const parts = component.split(",");
+
+                const componentType = parts[0].trim();
+                const componentID = parts.slice(1).join(",").trim();
+
+                // Currently supported component
+                if (componentType !== "TextBox") {
+
+                    console.warn(
+                        "Unsupported component type:",
+                        componentType
+                    );
+
+                    return [];
+
+                }
+
+                const textbox = textboxLookup.get(componentID);
+
+                if (!textbox) {
+
+                    console.warn(
+                        "Missing TextBox:",
+                        componentID,
+                        "Task:",
+                        task.Name
+                    );
+
+                    return [];
+
+                }
+
+                return [{
+                    id: String(textbox.ID),
+                    type: componentType,
+                    text: textbox.Text || ""
+                }];
+
+            });
+
+            return {
+
+                id: String(task.ID || ""),
+                name: task.Name || "Untitled Task",
+                components: resolvedComponents
+
+            };
+
+        });
+
+        // ==========================================
+        // CREATE UNIQUE ALL TEXTBOXES VIEW
+        // ==========================================
+
+        const uniqueTextboxes = new Map();
+
+        processedTasks.forEach(task => {
+
+            task.components.forEach(component => {
+
+                if (!uniqueTextboxes.has(component.id)) {
+
+                    uniqueTextboxes.set(component.id, {
+
+                        id: component.id,
+                        text: component.text,
+                        tasks: []
+
+                    });
+
+                }
+
+                const existing = uniqueTextboxes.get(component.id);
+
+                if (!existing.tasks.includes(task.name)) {
+                    existing.tasks.push(task.name);
+                }
+
+            });
+
+        });
+
+        const allTextboxes = Array.from(
+            uniqueTextboxes.values()
+        );
+
+        // ==========================================
+        // RENDER
+        // ==========================================
+
+        renderTasks(processedTasks, allTextboxes);
+
+        console.log("GAAPP Tasks loaded.", processedTasks);
+        console.log("GAAPP TextBoxes loaded.", textboxesJSON);
+
+    }
+
+    catch (error) {
+
+        console.error("GAAPP loading error:", error);
+
+        container.innerHTML = "";
+
+        const errorBox = document.createElement("div");
+        errorBox.className = "error";
+
+        const heading = document.createElement("strong");
+        heading.textContent = "Unable to load content.";
+
+        const message = document.createElement("p");
+        message.textContent = error.message;
+
+        errorBox.append(heading, message);
+
+        container.appendChild(errorBox);
+
+    }
+
+}
 
 // ==========================================
 // HTML ESCAPING
@@ -712,70 +245,36 @@ document.getElementById("current-year").textContent =
 
 function escapeHTML(value) {
 
-    return String(value).replace(/[&<>"']/g, char => ({
+    return String(value).replace(/[&<>"']/g, character => ({
+
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#39;"
-    })[char]);
+
+    })[character]);
 
 }
 
 // ==========================================
-// MARKDOWN INLINE
+// MARKDOWN CONVERTER
 // ==========================================
 
-function inlineMarkdown(text) {
+function markdownToHTML(text) {
 
-    let html = escapeHTML(text);
+    if (typeof text !== "string") return "";
 
-    html = html.replace(
-        /`([^`]+)`/g,
-        "<code>$1</code>"
-    );
-
-    html = html.replace(
-        /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
-        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
-    );
-
-    html = html.replace(
-        /\*\*(.+?)\*\*/g,
-        "<strong>$1</strong>"
-    );
-
-    html = html.replace(
-        /~~(.+?)~~/g,
-        "<del>$1</del>"
-    );
-
-    html = html.replace(
-        /(^|[^*])\*([^*]+)\*(?!\*)/g,
-        "$1<em>$2</em>"
-    );
-
-    return html;
-}
-
-// ==========================================
-// MARKDOWN BLOCKS
-// ==========================================
-
-function markdownToHTML(markdown) {
-
-    if (typeof markdown !== "string") return "";
-
-    // Existing HTML is preserved.
-    if (/<\/?[a-z][\s\S]*?>/i.test(markdown)) {
-        return markdown;
+    // Allow existing HTML content
+    if (/<\/?[a-z][\s\S]*?>/i.test(text)) {
+        return text;
     }
 
-    const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+    const lines = text.replace(/\r\n/g, "\n").split("\n");
 
     let html = "";
     let paragraph = [];
-    let list = null;
+    let listType = null;
     let listItems = [];
 
     function flushParagraph() {
@@ -783,41 +282,53 @@ function markdownToHTML(markdown) {
         if (paragraph.length) {
 
             html += "<p>" +
-                paragraph.map(inlineMarkdown).join("<br>") +
+                paragraph.map(escapeHTML).join("<br>") +
                 "</p>";
 
             paragraph = [];
+
         }
+
     }
 
     function flushList() {
 
-        if (list && listItems.length) {
+        if (listType && listItems.length) {
 
-            html += "<" + list + ">";
+            html += "<" + listType + ">";
 
             listItems.forEach(item => {
-                html += "<li>" + inlineMarkdown(item) + "</li>";
+
+                html += "<li>" +
+                    formatInlineMarkdown(item) +
+                    "</li>";
+
             });
 
-            html += "</" + list + ">";
+            html += "</" + listType + ">";
+
         }
 
-        list = null;
+        listType = null;
         listItems = [];
+
     }
 
     for (const line of lines) {
 
-        const value = line.trim();
+        const trimmed = line.trim();
 
-        if (!value) {
+        if (!trimmed) {
+
             flushParagraph();
             flushList();
+
             continue;
+
         }
 
-        const heading = value.match(/^(#{1,6})\s+(.+)$/);
+        // Headings
+        const heading = trimmed.match(/^(#{1,6})\s+(.+)$/);
 
         if (heading) {
 
@@ -827,263 +338,141 @@ function markdownToHTML(markdown) {
             const level = heading[1].length;
 
             html += "<h" + level + ">" +
-                inlineMarkdown(heading[2]) +
+                formatInlineMarkdown(heading[2]) +
                 "</h" + level + ">";
 
             continue;
+
         }
 
-        if (/^---+$/.test(value)) {
+        // Unordered lists
+        const unordered = trimmed.match(/^[-*+]\s+(.+)$/);
 
-            flushParagraph();
-            flushList();
-
-            html += "<hr>";
-            continue;
-        }
-
-        const unordered = value.match(/^[-*+]\s+(.+)$/);
-        const ordered = value.match(/^\d+[.)]\s+(.+)$/);
+        // Ordered lists
+        const ordered = trimmed.match(/^\d+[.)]\s+(.+)$/);
 
         if (unordered || ordered) {
 
             flushParagraph();
 
-            const nextList = unordered ? "ul" : "ol";
+            const newType = unordered ? "ul" : "ol";
 
-            if (list !== nextList) {
+            if (listType !== newType) {
                 flushList();
-                list = nextList;
+                listType = newType;
             }
 
             listItems.push((unordered || ordered)[1]);
-            continue;
-        }
-
-        if (value.startsWith(">")) {
-
-            flushParagraph();
-            flushList();
-
-            html += "<blockquote>" +
-                inlineMarkdown(value.replace(/^>\s?/, "")) +
-                "</blockquote>";
 
             continue;
+
         }
 
         flushList();
-        paragraph.push(value);
+
+        // Blockquotes
+        if (trimmed.startsWith(">")) {
+
+            flushParagraph();
+
+            html += "<blockquote>" +
+                formatInlineMarkdown(trimmed.replace(/^>\s?/, "")) +
+                "</blockquote>";
+
+            continue;
+
+        }
+
+        paragraph.push(trimmed);
+
     }
 
     flushParagraph();
     flushList();
 
     return html;
-}
-
-// ==========================================
-// LOAD DOCUMENTS
-// ==========================================
-
-async function loadDocuments() {
-
-    try {
-
-        const [docResponse, sectionResponse] = await Promise.all([
-            fetch(DOC_JSON, { cache: "no-cache" }),
-            fetch(SECTIONS_JSON, { cache: "no-cache" })
-        ]);
-
-        if (!docResponse.ok) {
-            throw new Error("Could not load docjson.json.");
-        }
-
-        if (!sectionResponse.ok) {
-            throw new Error("Could not load sectionsjson.json.");
-        }
-
-        const docJSON = await docResponse.json();
-        const sectionsJSON = await sectionResponse.json();
-
-        if (!Array.isArray(sectionsJSON)) {
-            throw new Error("sectionsjson.json must be an array.");
-        }
-
-        const lookup = new Map();
-
-        sectionsJSON.forEach(section => {
-
-            if (!section.id || !section.Name) return;
-
-            lookup.set(String(section.id), section);
-
-        });
-
-        const documents = Object.entries(docJSON).map(
-            ([title, ids]) => {
-
-                const sections = Array.isArray(ids)
-                    ? ids.flatMap(id => {
-
-                        const section = lookup.get(String(id));
-
-                        if (!section) {
-                            console.warn("Missing section ID:", id);
-                            return [];
-                        }
-
-                        return [{
-                            id: String(section.id),
-                            title: section.Name,
-                            content: section.content || ""
-                        }];
-
-                    })
-                    : [];
-
-                return {
-                    title,
-                    sections
-                };
-
-            }
-        );
-
-        // ==================================
-        // UNIQUE COMBINED VIEW
-        // ==================================
-
-        const unique = new Map();
-
-        documents.forEach(doc => {
-
-            doc.sections.forEach(section => {
-
-                if (!unique.has(section.id)) {
-
-                    unique.set(section.id, {
-                        ...section,
-                        documents: []
-                    });
-
-                }
-
-                const item = unique.get(section.id);
-
-                if (!item.documents.includes(doc.title)) {
-                    item.documents.push(doc.title);
-                }
-
-            });
-
-        });
-
-        documents.push({
-            title: "All Legal Sections",
-            combined: true,
-            sections: Array.from(unique.values())
-        });
-
-        renderDocuments(documents);
-
-    } catch (error) {
-
-        console.error(error);
-
-        container.innerHTML = `
-            <div class="error">
-                <strong>Unable to load legal documents.</strong>
-                <p>${escapeHTML(error.message)}</p>
-                <p>Please check the JSON files and try again.</p>
-            </div>
-        `;
-
-    }
 
 }
 
 // ==========================================
-// RENDER
+// INLINE MARKDOWN
 // ==========================================
 
-function renderDocuments(documents) {
+function formatInlineMarkdown(text) {
 
-    container.innerHTML = documents.map((doc, index) => `
+    let output = escapeHTML(text);
 
-        <section class="document" id="document-${index}">
+    // Inline code
+    output = output.replace(
+        /`([^`]+)`/g,
+        "<code>$1</code>"
+    );
 
-            <button
-                class="document-header"
-                type="button"
-                aria-expanded="false"
-                onclick="toggleDocument(${index})">
+    // Links
+    output = output.replace(
+        /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+    );
 
-                <span>${escapeHTML(doc.title)}</span>
-                <span class="arrow">▼</span>
+    // Bold
+    output = output.replace(
+        /\*\*(.+?)\*\*/g,
+        "<strong>$1</strong>"
+    );
 
-            </button>
+    // Italic
+    output = output.replace(
+        /(^|[^*])\*([^*]+)\*(?!\*)/g,
+        "$1<em>$2</em>"
+    );
 
-            <div class="document-details">
+    // Strikethrough
+    output = output.replace(
+        /~~(.+?)~~/g,
+        "<del>$1</del>"
+    );
 
-                <div class="document-details-inner">
+    return output;
 
-                    <div class="document-date">
-                        ${doc.combined
-                            ? "A combined view of all unique legal sections."
-                            : "Review the sections below."
-                        }
-                    </div>
+}
 
-                    <div class="document-controls">
+// ==========================================
+// RENDER TASKS
+// ==========================================
 
-                        <button
-                            type="button"
-                            onclick="expandAll(event, ${index})">
-                            Expand All
-                        </button>
+function renderTasks(tasks, allTextboxes) {
 
-                        <button
-                            type="button"
-                            onclick="collapseAll(event, ${index})">
-                            Collapse All
-                        </button>
+    let html = "";
 
-                    </div>
+    tasks.forEach((task, taskIndex) => {
+
+        html += `
+
+            <section class="document" id="task-${taskIndex}">
+
+                <button
+                    class="document-header"
+                    type="button"
+                    aria-expanded="false"
+                    onclick="toggleDocument(${taskIndex})">
+
+                    <span>${escapeHTML(task.name)}</span>
+                    <span class="arrow">▼</span>
+
+                </button>
+
+                <div class="document-details">
 
                     <div class="sections">
 
-                        ${doc.sections.map((section, sectionIndex) => `
+                        ${task.components.map((component, componentIndex) => `
 
-                            <div class="section">
-
-                                <button
-                                    class="section-heading"
-                                    type="button"
-                                    aria-expanded="false"
-                                    onclick="toggleSection(this)">
-
-                                    <span>${escapeHTML(section.title)}</span>
-                                    <span class="section-arrow">▼</span>
-
-                                </button>
+                            <div class="section"
+                                id="task-${taskIndex}-component-${componentIndex}">
 
                                 <div class="section-content">
 
-                                    <div class="section-content-inner">
-
-                                        <div class="section-content-body">
-
-                                            ${doc.combined
-                                                ? `<p class="document-date">Used in: ${escapeHTML(section.documents.join(", "))}</p>`
-                                                : ""
-                                            }
-
-                                            ${markdownToHTML(section.content)}
-
-                                        </div>
-
-                                    </div>
+                                    ${markdownToHTML(component.text)}
 
                                 </div>
 
@@ -1093,25 +482,82 @@ function renderDocuments(documents) {
 
                     </div>
 
-                    <div class="document-controls">
+                </div>
 
-                        <button
-                            type="button"
-                            onclick="expandAll(event, ${index})">
-                            Expand All
-                        </button>
+            </section>
 
-                        <button
-                            type="button"
-                            onclick="collapseAll(event, ${index})">
-                            Collapse All
-                        </button>
+        `;
 
-                    </div>
+    });
 
-                    <div class="document-footer">
-                        Gateway Adventure · ${escapeHTML(doc.title)}
-                    </div>
+    // ==========================================
+    // ALL TEXTBOXES
+    // ==========================================
+
+    html += `
+
+        <section class="document" id="all-textboxes">
+
+            <button
+                class="document-header"
+                type="button"
+                aria-expanded="false"
+                onclick="toggleAllTextboxes()">
+
+                <span>All TextBoxes</span>
+                <span class="arrow">▼</span>
+
+            </button>
+
+            <div class="document-details">
+
+                <div class="document-controls">
+
+                    <button
+                        type="button"
+                        onclick="expandAllTextboxes(event)">
+                        Expand All
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="collapseAllTextboxes(event)">
+                        Collapse All
+                    </button>
+
+                </div>
+
+                <div class="sections">
+
+                    ${allTextboxes.map((textbox, index) => `
+
+                        <div class="section"
+                            id="textbox-${index}">
+
+                            <button
+                                class="section-heading"
+                                type="button"
+                                aria-expanded="false"
+                                onclick="toggleSection(this)">
+
+                                <span>TextBox ${escapeHTML(textbox.id)}</span>
+                                <span class="section-arrow">▼</span>
+
+                            </button>
+
+                            <div class="section-content">
+
+                                <p class="document-date">
+                                    Used in: ${escapeHTML(textbox.tasks.join(", "))}
+                                </p>
+
+                                ${markdownToHTML(textbox.text)}
+
+                            </div>
+
+                        </div>
+
+                    `).join("")}
 
                 </div>
 
@@ -1119,42 +565,70 @@ function renderDocuments(documents) {
 
         </section>
 
-    `).join("");
+    `;
+
+    container.innerHTML = html;
 
 }
 
 // ==========================================
-// INTERACTIONS
+// TOGGLE TASK
 // ==========================================
 
-function toggleDocument(index) {
+function toggleDocument(taskIndex) {
 
-    const document = document.getElementById("document-" + index);
+    const element =
+        document.getElementById("task-" + taskIndex);
 
-    const open = document.classList.toggle("open");
+    const isOpen = element.classList.toggle("open");
 
-    document.querySelector(".document-header")
-        .setAttribute("aria-expanded", open);
+    element.querySelector(".document-header")
+        .setAttribute("aria-expanded", isOpen);
 
 }
+
+// ==========================================
+// TOGGLE ALL TEXTBOXES CONTAINER
+// ==========================================
+
+function toggleAllTextboxes() {
+
+    const element =
+        document.getElementById("all-textboxes");
+
+    const isOpen = element.classList.toggle("open");
+
+    element.querySelector(".document-header")
+        .setAttribute("aria-expanded", isOpen);
+
+}
+
+// ==========================================
+// TOGGLE INDIVIDUAL TEXTBOX
+// ==========================================
 
 function toggleSection(button) {
 
     const section = button.closest(".section");
 
-    const open = section.classList.toggle("open");
+    const isOpen = section.classList.toggle("open");
 
-    button.setAttribute("aria-expanded", open);
+    button.setAttribute("aria-expanded", isOpen);
 
 }
 
-function expandAll(event, index) {
+// ==========================================
+// EXPAND ALL TEXTBOXES
+// ==========================================
+
+function expandAllTextboxes(event) {
 
     event.stopPropagation();
 
-    const document = document.getElementById("document-" + index);
+    const element =
+        document.getElementById("all-textboxes");
 
-    document.querySelectorAll(".section").forEach(section => {
+    element.querySelectorAll(".section").forEach(section => {
 
         section.classList.add("open");
 
@@ -1165,13 +639,18 @@ function expandAll(event, index) {
 
 }
 
-function collapseAll(event, index) {
+// ==========================================
+// COLLAPSE ALL TEXTBOXES
+// ==========================================
+
+function collapseAllTextboxes(event) {
 
     event.stopPropagation();
 
-    const document = document.getElementById("document-" + index);
+    const element =
+        document.getElementById("all-textboxes");
 
-    document.querySelectorAll(".section").forEach(section => {
+    element.querySelectorAll(".section").forEach(section => {
 
         section.classList.remove("open");
 
@@ -1186,9 +665,17 @@ function collapseAll(event, index) {
 // START
 // ==========================================
 
-loadDocuments();
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeLegalDocuments
+    );
+
+} else {
+
+    initializeLegalDocuments();
+
+}
 
 </script>
-
-</body>
-</html>
