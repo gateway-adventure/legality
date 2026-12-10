@@ -239,6 +239,86 @@
     "ID": "1796928000031",
     "Name": "Copyright Notice",
     "Text": "<p>© 2026 Gateway Adventure. All rights reserved.</p>"
+  },
+  {
+    "ID": "1796928000101",
+    "Name": "Introduction and Agreement",
+    "Text": "<h2>In-App Assumption of Risk &amp; Waiver</h2><p>This Assumption of Risk and Waiver (the \"Waiver\") applies to your participation in adventures and related activities provided through Gateway Adventure (\"GAAPP\"), a service operated by Gateway Adventure, a Utah company (\"Gateway Adventure,\" \"we,\" \"us,\" or \"our\").</p><p>GAAPP adventures may include scavenger hunts, puzzle trails, interactive challenges, do-it-yourself escape rooms, location-based activities, and other experiences that may involve real-world locations and activities.</p><p>This Waiver applies to all GAAPP adventures and related activities, whether official or user-created, public or private, and whether accessed through an account or Guest Mode.</p><p><strong>You must read and accept this Waiver before participating in an adventure.</strong> By selecting \"I Accept,\" you acknowledge that you have read, understood, and voluntarily agreed to this Waiver.</p>"
+  },
+  {
+    "ID": "1796928000102",
+    "Name": "Assumption of Risk",
+    "Text": "<p>Participating in GAAPP adventures may involve activities and locations that carry inherent and unpredictable risks. You understand and voluntarily accept the risks associated with participation, whether those risks are known or unknown, foreseeable or unforeseeable.</p><p>These risks may include, but are not limited to:</p><ul><li>Walking, running, climbing, physical activity, or other movement.</li><li>Uneven, slippery, unstable, or unfamiliar terrain.</li><li>Roads, vehicles, bicycles, pedestrians, and other traffic-related hazards.</li><li>Weather conditions, including rain, snow, lightning, extreme heat or cold, wind, flooding, and storms.</li><li>Wildlife, insects, plants, environmental conditions, and natural hazards.</li><li>Unfamiliar neighborhoods, buildings, public spaces, and other locations.</li><li>Actions, conduct, or negligence of other participants, property owners, bystanders, or third parties, to the extent legally permitted.</li><li>Equipment, obstacles, objects, or conditions encountered during an adventure.</li><li>Errors, omissions, or unexpected conditions involving adventure instructions, clues, or locations.</li></ul><p>You understand that these examples are not exhaustive and that additional risks may arise depending on the adventure, location, circumstances, and your own actions.</p>"
+  },
+  {
+    "ID": "1796928000103",
+    "Name": "Voluntary Participation and Personal Judgment",
+    "Text": "<p>Your participation in every GAAPP adventure is voluntary. You are responsible for deciding whether an adventure, task, clue, activity, or location is appropriate and safe for you.</p><p>You must use your own judgment and prioritize your personal safety over any adventure instructions. You may skip any task, clue, location, or activity that you believe is unsafe, uncomfortable, inappropriate, or beyond your abilities.</p><p>You agree to stop participating whenever you believe continuing could put you or another person at risk. You are not required to complete an adventure or any part of an adventure.</p><p>You understand that following an adventure's instructions does not guarantee that an activity or location is safe.</p>"
+  },
+  {
+    "ID": "1796928000104",
+    "Name": "Property, Laws, and Local Rules",
+    "Text": "<p>You are responsible for obeying all applicable laws, regulations, signs, posted instructions, and property restrictions while participating in an adventure.</p><p>You must obtain permission before entering or using private property or any other location where permission is required. You must respect property boundaries, restricted areas, closures, and instructions from property owners, employees, security personnel, and authorities.</p><p>You must not trespass, enter restricted or dangerous areas, damage property, disturb others, interfere with normal activities, or engage in unlawful conduct to complete an adventure.</p><p>An adventure appearing in GAAPP does not grant you permission to enter a location, use property, access a facility, or perform an activity.</p>"
+  },
+  {
+    "ID": "1796928000105",
+    "Name": "Emergency Situations",
+    "Text": "<p>GAAPP is not an emergency-response service. Gateway Adventure does not monitor participants in real time, track their safety during adventures, dispatch emergency personnel, or guarantee that assistance will be available.</p><p>You are responsible for recognizing emergency situations and contacting local emergency services when necessary. You should not rely on GAAPP, Gateway Adventure, adventure creators, or other participants to provide emergency assistance.</p><p>If an emergency occurs, stop the adventure and seek appropriate help. Your safety and the safety of others must take priority over completing an adventure.</p>"
+  },
+  {
+    "ID": "1796928000106",
+    "Name": "Medical Condition and Assistance",
+    "Text": "<p>You are responsible for considering your physical condition, health, abilities, limitations, and any other circumstances that may affect your ability to participate safely.</p><p>Gateway Adventure does not provide medical care, medical supervision, medical advice, or emergency medical services. We do not guarantee that medical assistance, first aid, medical facilities, or emergency services will be available at or near an adventure location.</p><p>You are responsible for deciding whether you should participate and for obtaining any medical advice or assistance you believe is necessary before or during participation.</p>"
+  },
+  {
+    "ID": "1796928000107",
+    "Name": "Minors and Parental or Guardian Consent",
+    "Text": "<p>Users under the age of 18 must have the consent of a parent or legal guardian before participating in GAAPP adventures.</p><p>A parent or legal guardian must review and accept this Waiver on behalf of the minor. The minor must also review and acknowledge the Waiver through the separate acceptance process provided by GAAPP.</p><p>By accepting on behalf of a minor, the parent or legal guardian represents that they have the legal authority to provide that consent and agree to the Waiver to the extent permitted by applicable law.</p><p>The parent or legal guardian is responsible for determining whether the minor is capable of participating safely, providing appropriate supervision, and ensuring that the minor follows applicable laws, property rules, and safety precautions.</p><p>Nothing in this Waiver is intended to eliminate or waive any rights or protections that cannot legally be waived on behalf of a minor.</p>"
+  },
+  {
+    "ID": "1796928000108",
+    "Name": "Official Adventures",
+    "Text": "<p>Official adventures are created or provided by Gateway Adventure. Although Gateway Adventure is responsible for the information it provides in its official adventures, we do not guarantee that instructions, clues, descriptions, locations, access conditions, or other real-world details will remain accurate, complete, safe, or current indefinitely.</p><p>Real-world conditions may change after an adventure is published. Locations may close, become restricted, change ownership, develop hazards, or become inaccessible.</p><p>You remain responsible for evaluating current conditions and using your own judgment before following any official adventure instruction or visiting any location.</p>"
+  },
+  {
+    "ID": "1796928000109",
+    "Name": "User-Created Adventures",
+    "Text": "<p>User-created adventures are submitted or created by users and may contain instructions, clues, descriptions, locations, activities, or other information that Gateway Adventure did not create or independently verify.</p><p>Gateway Adventure does not control or supervise the real-world activities, locations, instructions, or conduct associated with user-created adventures. The creator is responsible for the content and instructions they publish, including ensuring that they have appropriate permission to use any locations or materials involved.</p><p>Gateway Adventure does not guarantee that user-created adventures are accurate, lawful, safe, appropriate, accessible, or suitable for any particular participant.</p><p>You are responsible for independently evaluating user-created adventures before participating. The presence of an adventure in GAAPP does not mean Gateway Adventure has inspected, approved, verified, or endorsed its real-world instructions or locations.</p>"
+  },
+  {
+    "ID": "1796928000110",
+    "Name": "Release of Liability",
+    "Text": "<p>To the fullest extent permitted by applicable law, you release and hold harmless Gateway Adventure and its owners, operators, employees, contractors, representatives, and affiliates from claims, demands, actions, damages, losses, liabilities, costs, and expenses arising out of or related to your participation in GAAPP adventures or related activities.</p><p>This release includes claims involving personal injury, illness, death, property damage, or other loss arising from the risks associated with participation, including claims based on the ordinary negligence of the released parties where such claims may legally be waived.</p><p>This release does not apply to liability that cannot legally be excluded or waived under applicable law, including any liability arising from conduct for which a release is prohibited by law.</p><p>You understand that this release is intended to be as broad as legally permitted, but it does not remove rights or protections that applicable law makes non-waivable.</p>"
+  },
+  {
+    "ID": "1796928000111",
+    "Name": "Third Parties and Other Participants",
+    "Text": "<p>Adventures may involve public places, private property, businesses, facilities, other participants, bystanders, property owners, and other third parties.</p><p>Gateway Adventure does not control the conduct, decisions, safety practices, or actions of these third parties. You are responsible for interacting with others respectfully and for responding appropriately to unsafe or unexpected situations.</p><p>To the fullest extent permitted by law, Gateway Adventure is not responsible for the independent actions or omissions of third parties encountered during an adventure.</p>"
+  },
+  {
+    "ID": "1796928000112",
+    "Name": "No Guarantee of Adventure Completion or Assistance",
+    "Text": "<p>Gateway Adventure does not guarantee that an adventure can be completed, that a location will remain accessible, that instructions will work as expected, or that help will be available if a problem occurs.</p><p>You understand that adventures may be changed, suspended, removed, interrupted, or become unavailable. You are responsible for making safe decisions regardless of whether an adventure can be completed.</p>"
+  },
+  {
+    "ID": "1796928000113",
+    "Name": "Understanding and Acknowledgment",
+    "Text": "<p>By accepting this Waiver, you acknowledge that:</p><ul><li>You have read and understood this Waiver.</li><li>You understand that GAAPP adventures may involve real-world risks and unpredictable conditions.</li><li>You voluntarily assume the risks associated with participation to the fullest extent permitted by law.</li><li>You are responsible for your own decisions, actions, and safety.</li><li>You will prioritize safety over adventure instructions and stop or skip activities you believe are unsafe.</li><li>You will respect applicable laws, property boundaries, permission requirements, and instructions from authorities or property owners.</li><li>You understand the distinction between official adventures and user-created adventures.</li><li>You understand that Gateway Adventure is not an emergency-response or medical service.</li><li>You understand and agree to the release of liability described in this Waiver, subject to applicable law.</li></ul>"
+  },
+  {
+    "ID": "1796928000114",
+    "Name": "Acceptance, Refusal, and Updated Versions",
+    "Text": "<p><strong>Acceptance is required before participating in any adventure.</strong></p><p>For users participating through an account, acceptance is generally required once per account. If Gateway Adventure updates this Waiver, users must accept the updated version before participating in another adventure.</p><p>For Guest Mode users, acceptance is required every time they start an adventure.</p><p>For minors, both the minor's acknowledgment and the acceptance of their parent or legal guardian are required before participation.</p><p>When you select \"I Accept,\" you electronically indicate your agreement to this Waiver. A typed legal name is not required. GAAPP records the acceptance status, the version of the Waiver accepted, and the date and time of acceptance.</p><p>If you select \"I Do Not Accept,\" you will not be permitted to participate in the adventure. You may continue using other available parts of GAAPP that do not require acceptance of this Waiver.</p><p>If you do not agree to an updated Waiver, you must not participate in adventures covered by that updated Waiver.</p>"
+  },
+  {
+    "ID": "1796928000115",
+    "Name": "Contact Information",
+    "Text": "<p>If you have questions about this Waiver, you may contact Gateway Adventure at:</p><p><strong>Email:</strong> gatewayadventureapp+legal@gmail.com</p><p><strong>Website:</strong> https://gatewayadventure.app/</p><p><strong>Operated by:</strong> Gateway Adventure, a Utah company.</p>"
+  },
+  {
+    "ID": "1796928000116",
+    "Name": "Effective Date and Legal Review",
+    "Text": "<p><strong>Effective Date:</strong> December 10, 2026</p><p>This Waiver is intended to explain the risks associated with participating in GAAPP adventures and the terms under which participants agree to participate. It should be interpreted subject to applicable law, including any mandatory rights and protections that cannot legally be waived.</p><p>Gateway Adventure recommends that this Waiver be reviewed by a qualified attorney before publication, particularly regarding liability releases, ordinary negligence, parental or guardian consent, minors, electronic acceptance, and enforceability in jurisdictions where GAAPP is used.</p>"
   }
 
 

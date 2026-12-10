@@ -59,7 +59,29 @@
       "TextBox,1796928000030",
       "TextBox,1796928000031"
     ]
-  }
+  },
+{
+  "ID": "1796928000100",
+  "Name": "In-App Assumption of Risk & Waiver",
+  "Components": [
+    "TextBox,1796928000101",
+    "TextBox,1796928000102",
+    "TextBox,1796928000103",
+    "TextBox,1796928000104",
+    "TextBox,1796928000105",
+    "TextBox,1796928000106",
+    "TextBox,1796928000107",
+    "TextBox,1796928000108",
+    "TextBox,1796928000109",
+    "TextBox,1796928000110",
+    "TextBox,1796928000111",
+    "TextBox,1796928000112",
+    "TextBox,1796928000113",
+    "TextBox,1796928000114",
+    "TextBox,1796928000115",
+    "TextBox,1796928000116"
+  ]
+}
 
 
 ]
