@@ -16,19 +16,16 @@ const SECTIONS_JSON = "./sectionsjson.json";
 
 function initializeLegalDocuments() {
 
-    // Find an existing container
     container =
         document.getElementById("documents") ||
         document.getElementById("legal-documents");
 
-    // Create one automatically if missing
+    // Create container if missing
     if (!container) {
 
         container = document.createElement("div");
-
         container.id = "documents";
 
-        // Find the main page container
         const main = document.querySelector("main.container");
 
         if (main) {
@@ -42,11 +39,8 @@ function initializeLegalDocuments() {
             }
 
         } else {
-
             document.body.appendChild(container);
-
         }
-
     }
 
     loadLegalDocuments();
@@ -63,33 +57,26 @@ async function loadLegalDocuments() {
         container.innerHTML =
             '<div class="loading">Loading legal documents...</div>';
 
-        // Load both files
         const [docResponse, sectionResponse] = await Promise.all([
 
             fetch(DOC_JSON, { cache: "no-cache" }),
-
             fetch(SECTIONS_JSON, { cache: "no-cache" })
 
         ]);
 
-        // Check responses
         if (!docResponse.ok) {
             throw new Error(
-                "docjson.json returned HTTP " +
-                docResponse.status
+                "docjson.json returned HTTP " + docResponse.status
             );
         }
 
         if (!sectionResponse.ok) {
             throw new Error(
-                "sectionsjson.json returned HTTP " +
-                sectionResponse.status
+                "sectionsjson.json returned HTTP " + sectionResponse.status
             );
         }
 
-        // Parse JSON
         const docJSON = await docResponse.json();
-
         const sectionsJSON = await sectionResponse.json();
 
         // ==========================================
@@ -113,29 +100,33 @@ async function loadLegalDocuments() {
         }
 
         // ==========================================
-        // BUILD SECTION LOOKUP
+        // CREATE SECTION LOOKUP
         // ==========================================
 
         const sectionLookup = new Map();
 
         sectionsJSON.forEach(section => {
 
-            if (
-                !section.id ||
-                !section.Name ||
-                typeof section.content !== "string"
-            ) {
-                throw new Error(
-                    "A section is missing its ID, Name, or content."
+            if (!section.id || !section.Name) {
+
+                console.warn(
+                    "Skipping invalid section:",
+                    section
                 );
+
+                return;
             }
 
             const id = String(section.id);
 
             if (sectionLookup.has(id)) {
-                throw new Error(
-                    "Duplicate section ID: " + id
+
+                console.warn(
+                    "Duplicate section ID skipped:",
+                    id
                 );
+
+                return;
             }
 
             sectionLookup.set(id, section);
@@ -150,42 +141,67 @@ async function loadLegalDocuments() {
             ([title, sectionIDs]) => {
 
                 if (!Array.isArray(sectionIDs)) {
-                    throw new Error(
-                        "Invalid section list for " + title
+
+                    console.warn(
+                        "Invalid section list skipped:",
+                        title
                     );
+
+                    return {
+                        title: title,
+                        date: "",
+                        sections: []
+                    };
                 }
 
-                const sections = sectionIDs.map(id => {
+                // Skip missing IDs instead of stopping
+                const sections = sectionIDs.flatMap(id => {
 
                     const section =
                         sectionLookup.get(String(id));
 
                     if (!section) {
-                        throw new Error(
-                            "Section ID " + id +
-                            " was not found in sectionsjson.json."
+
+                        console.warn(
+                            "Skipping missing section ID:",
+                            id,
+                            "in document:",
+                            title
                         );
+
+                        return [];
                     }
 
-                    return {
+                    return [{
+
                         id: String(section.id),
+
                         title: section.Name,
-                        content: section.content
-                    };
+
+                        content:
+                            typeof section.content === "string"
+                                ? section.content
+                                : ""
+
+                    }];
 
                 });
 
                 return {
+
                     title: title,
+
                     date: "",
+
                     sections: sections
+
                 };
 
             }
         );
 
         // ==========================================
-        // CREATE ALL LEGAL SECTIONS
+        // CREATE ALL LEGAL SECTIONS VIEW
         // ==========================================
 
         const allSections = documents.flatMap(doc =>
@@ -213,7 +229,7 @@ async function loadLegalDocuments() {
         });
 
         // ==========================================
-        // RENDER
+        // DISPLAY DOCUMENTS
         // ==========================================
 
         renderDocuments(documents);
@@ -227,39 +243,38 @@ async function loadLegalDocuments() {
 
     catch (error) {
 
-        console.error("Legal document loading error:", error);
+        console.error(
+            "Legal document loading error:",
+            error
+        );
 
-        if (container) {
+        container.innerHTML = "";
 
-            container.innerHTML = "";
+        const errorBox = document.createElement("div");
 
-            const errorBox = document.createElement("div");
+        errorBox.className = "error";
 
-            errorBox.className = "error";
+        const heading = document.createElement("strong");
 
-            const heading = document.createElement("strong");
+        heading.textContent =
+            "Unable to load legal documents.";
 
-            heading.textContent =
-                "Unable to load legal documents.";
+        const message = document.createElement("p");
 
-            const message = document.createElement("p");
+        message.textContent = error.message;
 
-            message.textContent = error.message;
+        const instructions = document.createElement("p");
 
-            const instructions = document.createElement("p");
+        instructions.textContent =
+            "Check that docjson.json and sectionsjson.json exist beside index.html and contain valid JSON.";
 
-            instructions.textContent =
-                "Check that docjson.json and sectionsjson.json exist beside index.html and are valid JSON files.";
+        errorBox.append(
+            heading,
+            message,
+            instructions
+        );
 
-            errorBox.append(
-                heading,
-                message,
-                instructions
-            );
-
-            container.appendChild(errorBox);
-
-        }
+        container.appendChild(errorBox);
 
     }
 
@@ -357,7 +372,7 @@ function renderDocuments(documents) {
 }
 
 // ==========================================
-// CONTROLS
+// EXPAND / COLLAPSE CONTROLS
 // ==========================================
 
 function renderControls(docIndex) {
@@ -398,7 +413,8 @@ function toggleDocument(docIndex) {
     const element =
         document.getElementById("document-" + docIndex);
 
-    const isOpen = element.classList.toggle("open");
+    const isOpen =
+        element.classList.toggle("open");
 
     element.querySelector(".document-header")
         .setAttribute("aria-expanded", isOpen);
@@ -413,7 +429,8 @@ function toggleSection(button) {
 
     const section = button.closest(".section");
 
-    const isOpen = section.classList.toggle("open");
+    const isOpen =
+        section.classList.toggle("open");
 
     button.setAttribute("aria-expanded", isOpen);
 
