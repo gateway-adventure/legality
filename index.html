@@ -1,116 +1,240 @@
 
 <script>
-const container = document.getElementById("legal-documents");
+
+// ==========================================
+// CONFIGURATION
+// ==========================================
+
+const container = document.getElementById("documents");
+
+const DOC_JSON = "./docjson.json";
+const SECTIONS_JSON = "./sectionsjson.json";
 
 // ==========================================
 // LOAD BOTH JSON FILES
 // ==========================================
 
 async function loadLegalDocuments() {
+
+    if (!container) {
+        console.error("HTML container #documents was not found.");
+        return;
+    }
+
     try {
+
+        container.innerHTML =
+            '<div class="loading">Loading legal documents...</div>';
+
         const [docResponse, sectionResponse] = await Promise.all([
-            fetch("./docjson.json", { cache: "no-cache" }),
-            fetch("./sectionsjson.json", { cache: "no-cache" })
+
+            fetch(DOC_JSON, { cache: "no-cache" }),
+
+            fetch(SECTIONS_JSON, { cache: "no-cache" })
+
         ]);
 
-        if (!docResponse.ok || !sectionResponse.ok) {
-            throw new Error("Could not load one or both JSON files.");
+        // Check document JSON
+        if (!docResponse.ok) {
+            throw new Error(
+                "Could not load docjson.json. HTTP " +
+                docResponse.status
+            );
+        }
+
+        // Check sections JSON
+        if (!sectionResponse.ok) {
+            throw new Error(
+                "Could not load sectionsjson.json. HTTP " +
+                sectionResponse.status
+            );
         }
 
         const docJSON = await docResponse.json();
+
         const sectionsJSON = await sectionResponse.json();
 
-        if (!Array.isArray(sectionsJSON)) {
-            throw new Error("sectionsjson.json must contain an array.");
+        // ==========================================
+        // VALIDATE JSON FORMATS
+        // ==========================================
+
+        if (
+            !docJSON ||
+            typeof docJSON !== "object" ||
+            Array.isArray(docJSON)
+        ) {
+            throw new Error(
+                "docjson.json must contain a document object."
+            );
         }
 
-        // Build section lookup
+        if (!Array.isArray(sectionsJSON)) {
+            throw new Error(
+                "sectionsjson.json must contain an array."
+            );
+        }
+
+        // ==========================================
+        // CREATE SECTION LOOKUP
+        // ==========================================
+
         const sectionLookup = new Map();
 
         sectionsJSON.forEach(section => {
-            if (!section.id || !section.Name) {
-                throw new Error("A section is missing its ID or Name.");
+
+            if (
+                !section.id ||
+                !section.Name ||
+                typeof section.content !== "string"
+            ) {
+                throw new Error(
+                    "A section is missing its ID, Name, or content."
+                );
             }
 
             const id = String(section.id);
 
             if (sectionLookup.has(id)) {
-                throw new Error("Duplicate section ID: " + id);
+                throw new Error(
+                    "Duplicate section ID: " + id
+                );
             }
 
             sectionLookup.set(id, section);
+
         });
 
-        // Build documents
+        // ==========================================
+        // BUILD DOCUMENTS
+        // ==========================================
+
         const documents = Object.entries(docJSON).map(
             ([title, sectionIDs]) => {
 
                 if (!Array.isArray(sectionIDs)) {
-                    throw new Error("Invalid section list: " + title);
+                    throw new Error(
+                        "Invalid section list for: " + title
+                    );
                 }
 
                 const sections = sectionIDs.map(id => {
-                    const section = sectionLookup.get(String(id));
+
+                    const section =
+                        sectionLookup.get(String(id));
 
                     if (!section) {
                         throw new Error(
-                            "Section ID " + id + " was not found in sectionsjson.json."
+                            "Section ID " + id +
+                            " was not found in sectionsjson.json."
                         );
                     }
 
                     return {
+
                         id: String(section.id),
+
                         title: section.Name,
-                        content: section.content || ""
+
+                        content: section.content
+
                     };
+
                 });
 
                 return {
-                    title,
+
+                    title: title,
+
                     date: "",
-                    sections
+
+                    sections: sections
+
                 };
+
             }
         );
 
-        // Create combined document
+        // ==========================================
+        // CREATE ALL LEGAL SECTIONS VIEW
+        // ==========================================
+
         const allSections = documents.flatMap(doc =>
+
             doc.sections.map(section => ({
+
                 id: "ALL-" + doc.title + "-" + section.id,
+
                 title: doc.title + " — " + section.title,
+
                 content: section.content
+
             }))
+
         );
 
         documents.push({
+
             title: "All Legal Sections",
+
             date: "Combined view of all legal documents",
+
             sections: allSections
+
         });
+
+        // ==========================================
+        // DISPLAY DOCUMENTS
+        // ==========================================
 
         renderDocuments(documents);
 
-    } catch (error) {
-        console.error("Legal document loading error:", error);
-
-        container.innerHTML = "";
-
-        const errorBox = document.createElement("div");
-        errorBox.className = "error";
-
-        const heading = document.createElement("strong");
-        heading.textContent = "Unable to load legal documents.";
-
-        const message = document.createElement("p");
-        message.textContent = error.message;
-
-        const instructions = document.createElement("p");
-        instructions.textContent =
-            "Check that index.html, docjson.json and sectionsjson.json are in the same folder.";
-
-        errorBox.append(heading, message, instructions);
-        container.appendChild(errorBox);
     }
+
+    catch (error) {
+
+        console.error(
+            "Legal document loading error:",
+            error
+        );
+
+        if (container) {
+
+            container.innerHTML = "";
+
+            const errorBox =
+                document.createElement("div");
+
+            errorBox.className = "error";
+
+            const heading =
+                document.createElement("strong");
+
+            heading.textContent =
+                "Unable to load legal documents.";
+
+            const message =
+                document.createElement("p");
+
+            message.textContent = error.message;
+
+            const instructions =
+                document.createElement("p");
+
+            instructions.textContent =
+                "Check that index.html, docjson.json, and sectionsjson.json are in the same folder.";
+
+            errorBox.append(
+                heading,
+                message,
+                instructions
+            );
+
+            container.appendChild(errorBox);
+
+        }
+
+    }
+
 }
 
 // ==========================================
@@ -118,17 +242,25 @@ async function loadLegalDocuments() {
 // ==========================================
 
 function escapeHTML(value) {
+
     return String(value).replace(/[&<>"']/g, character => ({
+
         "&": "&amp;",
+
         "<": "&lt;",
+
         ">": "&gt;",
+
         '"': "&quot;",
+
         "'": "&#39;"
+
     })[character]);
+
 }
 
 // ==========================================
-// RENDER DOCUMENTS
+// RENDER ALL DOCUMENTS
 // ==========================================
 
 function renderDocuments(documents) {
@@ -144,6 +276,7 @@ function renderDocuments(documents) {
                 onclick="toggleDocument(${docIndex})">
 
                 <span>${escapeHTML(doc.title)}</span>
+
                 <span class="arrow">▼</span>
 
             </button>
@@ -170,6 +303,7 @@ function renderDocuments(documents) {
                                 onclick="toggleSection(this)">
 
                                 <span>${escapeHTML(section.title)}</span>
+
                                 <span class="section-arrow">▼</span>
 
                             </button>
@@ -195,6 +329,7 @@ function renderDocuments(documents) {
         </section>
 
     `).join("");
+
 }
 
 // ==========================================
@@ -202,24 +337,32 @@ function renderDocuments(documents) {
 // ==========================================
 
 function renderControls(docIndex) {
+
     return `
+
         <div class="document-controls">
 
             <button
                 type="button"
                 onclick="expandAll(event, ${docIndex})">
+
                 Expand All
+
             </button>
 
             <button
                 type="button"
                 class="secondary"
                 onclick="collapseAll(event, ${docIndex})">
+
                 Collapse All
+
             </button>
 
         </div>
+
     `;
+
 }
 
 // ==========================================
@@ -236,6 +379,7 @@ function toggleDocument(docIndex) {
 
     documentElement.querySelector(".document-header")
         .setAttribute("aria-expanded", isOpen);
+
 }
 
 // ==========================================
@@ -250,6 +394,7 @@ function toggleSection(button) {
         section.classList.toggle("open");
 
     button.setAttribute("aria-expanded", isOpen);
+
 }
 
 // ==========================================
@@ -271,6 +416,7 @@ function expandAll(event, docIndex) {
             .setAttribute("aria-expanded", "true");
 
     });
+
 }
 
 // ==========================================
@@ -292,6 +438,7 @@ function collapseAll(event, docIndex) {
             .setAttribute("aria-expanded", "false");
 
     });
+
 }
 
 // ==========================================
